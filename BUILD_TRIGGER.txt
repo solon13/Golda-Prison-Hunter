@@ -1,0 +1,1 @@
+Build configuration updated for Minecraft 26.4: Loom uses implementation dependencies as required by the 26.1+ migration guide.
