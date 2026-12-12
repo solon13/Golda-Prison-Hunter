@@ -110,7 +110,11 @@ public final class GoldaMod implements ModInitializer {
         );
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            TIMOFEY_SPEECH_TICKS.forEach((uuid, previousTicks) -> {
+            // Use a snapshot so stale entries can be removed without mutating a live map view.
+            for (Map.Entry<UUID, Integer> entry :
+                    new java.util.HashMap<>(TIMOFEY_SPEECH_TICKS).entrySet()) {
+                UUID uuid = entry.getKey();
+                int previousTicks = entry.getValue();
                 Zombie hunter = null;
                 for (ServerLevel level : server.getAllLevels()) {
                     var found = level.getEntity(uuid);
@@ -122,7 +126,7 @@ public final class GoldaMod implements ModInitializer {
                 if (hunter == null || !hunter.isAlive() || !hunter.isAggressive()
                         || hunter.getTarget() == null) {
                     TIMOFEY_SPEECH_TICKS.remove(uuid, previousTicks);
-                    return;
+                    continue;
                 }
 
                 int ticks = previousTicks + 1;
@@ -131,8 +135,8 @@ public final class GoldaMod implements ModInitializer {
                         Component.literal("КОБЕЛЬДЖОООООН"), false);
                     ticks = 0;
                 }
-                TIMOFEY_SPEECH_TICKS.put(uuid, ticks);
-            });
+                TIMOFEY_SPEECH_TICKS.replace(uuid, previousTicks, ticks);
+            }
         });
     }
 
