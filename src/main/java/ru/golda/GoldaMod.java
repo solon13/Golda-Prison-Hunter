@@ -110,28 +110,28 @@ public final class GoldaMod implements ModInitializer {
         );
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            TIMOFEY_SPEECH_TICKS.replaceAll((uuid, ticks) -> ticks + 1);
-            TIMOFEY_SPEECH_TICKS.entrySet().removeIf(entry -> {
-                UUID uuid = entry.getKey();
+            TIMOFEY_SPEECH_TICKS.forEach((uuid, previousTicks) -> {
                 Zombie hunter = null;
-                ServerLevel owner = null;
                 for (ServerLevel level : server.getAllLevels()) {
                     var found = level.getEntity(uuid);
                     if (found instanceof Zombie zombie) {
                         hunter = zombie;
-                        owner = level;
                         break;
                     }
                 }
                 if (hunter == null || !hunter.isAlive() || !hunter.isAggressive()
-                        || hunter.getTarget() == null) return true;
+                        || hunter.getTarget() == null) {
+                    TIMOFEY_SPEECH_TICKS.remove(uuid, previousTicks);
+                    return;
+                }
 
-                if (entry.getValue() >= 200) {
+                int ticks = previousTicks + 1;
+                if (ticks >= 200) {
                     server.getPlayerList().broadcastSystemMessage(
                         Component.literal("КОБЕЛЬДЖОООООН"), false);
-                    entry.setValue(0);
+                    ticks = 0;
                 }
-                return false;
+                TIMOFEY_SPEECH_TICKS.put(uuid, ticks);
             });
         });
     }
