@@ -56,8 +56,9 @@ public final class GoldaMod implements ModInitializer {
                     npc.setPersistenceRequired();
                     if (level.addFreshEntity(npc)) spawned++;
                 }
+                final int count = spawned;
                 context.getSource().sendSuccess(
-                    () -> Component.literal("Создано NPC: " + spawned + ". Поведение активировано."), false);
+                    () -> Component.literal("Создано NPC: " + count + ". Поведение активировано."), false);
                 return spawned;
             }))
         );
