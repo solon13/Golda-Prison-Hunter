@@ -1,0 +1,4 @@
+{
+  "structures": [{"structure": "golda_prison:prison", "weight": 1}],
+  "placement": {"type": "minecraft:random_spread", "salt": 18374629, "spacing": 40, "separation": 15, "spread_type": "linear"}
+}
