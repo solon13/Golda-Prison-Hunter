@@ -46,19 +46,21 @@ public final class NpcBehavior {
         });
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            KOCH_CHAT_TICKS.replaceAll((uuid, ticks) -> ticks + 1);
-            KOCH_CHAT_TICKS.entrySet().removeIf(entry -> {
+            KOCH_CHAT_TICKS.forEach((uuid, previousTicks) -> {
                 Entity entity = null;
                 ServerLevel entityLevel = null;
                 for (ServerLevel level : server.getAllLevels()) {
-                    Entity found = level.getEntity(entry.getKey());
+                    Entity found = level.getEntity(uuid);
                     if (found != null) {
                         entity = found;
                         entityLevel = level;
                         break;
                     }
                 }
-                if (!(entity instanceof Villager koch) || !koch.isAlive()) return true;
+                if (!(entity instanceof Villager koch) || !koch.isAlive()) {
+                    KOCH_CHAT_TICKS.remove(uuid, previousTicks);
+                    return;
+                }
 
                 boolean playerNearby = false;
                 for (ServerPlayer player : entityLevel.players()) {
@@ -68,15 +70,16 @@ public final class NpcBehavior {
                     }
                 }
                 if (!playerNearby) {
-                    entry.setValue(0);
-                    return false;
+                    KOCH_CHAT_TICKS.put(uuid, 0);
+                    return;
                 }
-                if (entry.getValue() >= 60) {
+                int ticks = previousTicks + 1;
+                if (ticks >= 60) {
                     server.getPlayerList().broadcastSystemMessage(
                         Component.literal("коч коооооч братан"), false);
-                    entry.setValue(0);
+                    ticks = 0;
                 }
-                return false;
+                KOCH_CHAT_TICKS.put(uuid, ticks);
             });
         });
     }
