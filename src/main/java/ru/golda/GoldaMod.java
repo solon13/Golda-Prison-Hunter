@@ -2,23 +2,28 @@ package ru.golda;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.zombie.Zombie;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.Heightmap;
 
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
 public final class GoldaMod implements ModInitializer {
     public static final String MOD_ID = "golda_prison_hunter";
     private static final double MIN_SPAWN_DISTANCE = 3.0;
     private static final double MAX_SPAWN_DISTANCE = 10.0;
+    private static final Map<UUID, Integer> TIMOFEY_SPEECH_TICKS = new ConcurrentHashMap<>();
 
     @Override
     public void onInitialize() {
@@ -60,12 +65,39 @@ public final class GoldaMod implements ModInitializer {
                     context.getSource().sendFailure(Component.literal("Тимофей не смог появиться."));
                     return 0;
                 }
+                TIMOFEY_SPEECH_TICKS.put(hunter.getUUID(), 0);
 
                 context.getSource().sendSuccess(
                     () -> Component.literal("Тимофей появился в пределах 10 блоков. Спасайся!"), false);
                 return 1;
             }))
         );
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            TIMOFEY_SPEECH_TICKS.replaceAll((uuid, ticks) -> ticks + 1);
+            TIMOFEY_SPEECH_TICKS.entrySet().removeIf(entry -> {
+                UUID uuid = entry.getKey();
+                Zombie hunter = null;
+                ServerLevel owner = null;
+                for (ServerLevel level : server.getAllLevels()) {
+                    var found = level.getEntity(uuid);
+                    if (found instanceof Zombie zombie) {
+                        hunter = zombie;
+                        owner = level;
+                        break;
+                    }
+                }
+                if (hunter == null || !hunter.isAlive() || !hunter.isAggressive()
+                        || hunter.getTarget() == null) return true;
+
+                if (entry.getValue() >= 200) {
+                    server.getPlayerList().broadcastSystemMessage(
+                        Component.literal("КОБЕЛЬДЖОООООН"), false);
+                    entry.setValue(0);
+                }
+                return false;
+            });
+        });
     }
 
     /** Finds a clear position on solid ground, never farther than ten blocks away. */
