@@ -90,7 +90,7 @@ public final class NpcBehavior {
         if (isGuard(name) && mob instanceof Villager villager) {
             villager.goalSelector.addGoal(2, new MeleeAttackGoal(villager, 1.0D, true));
             villager.targetSelector.addGoal(1,
-                new NearestAttackableTargetGoal<>(villager, Monster.class, 10, true, false, target -> true));
+                new NearestAttackableTargetGoal<>(villager, Monster.class, true));
             return;
         }
 
@@ -100,7 +100,7 @@ public final class NpcBehavior {
             mob.goalSelector.addGoal(2, new MeleeAttackGoal((PathfinderMob) mob, 1.0D, true));
             mob.targetSelector.addGoal(1,
                 new NearestAttackableTargetGoal<>(mob, Villager.class, 10, true, false,
-                    target -> target.getCustomName() == null));
+                    (target, level) -> target.getCustomName() == null));
         }
     }
 
