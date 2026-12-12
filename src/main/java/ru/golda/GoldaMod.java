@@ -29,6 +29,7 @@ public final class GoldaMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        NpcBehavior.register();
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(Commands.literal("golda").executes(context -> {
                 ServerPlayer player = context.getSource().getPlayerOrException();
