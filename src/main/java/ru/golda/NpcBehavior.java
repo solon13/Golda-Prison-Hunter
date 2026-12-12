@@ -14,6 +14,8 @@ import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.ZombieVillager;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
@@ -90,7 +92,8 @@ public final class NpcBehavior {
         if (isGuard(name) && mob instanceof Villager villager) {
             villager.goalSelector.addGoal(2, new MeleeAttackGoal(villager, 1.0D, true));
             villager.targetSelector.addGoal(1,
-                new NearestAttackableTargetGoal<>(villager, Monster.class, true));
+                new NearestAttackableTargetGoal<>(villager, LivingEntity.class, 10, true, false,
+                    (target, level) -> (target instanceof Monster && !(target instanceof Creeper)) || target instanceof Slime));
             return;
         }
 
