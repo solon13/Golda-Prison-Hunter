@@ -1,0 +1,13 @@
+{
+  "name": "golda_prison:prison/start",
+  "fallback": "minecraft:empty",
+  "elements": [{
+    "weight": 1,
+    "element": {
+      "element_type": "minecraft:single_pool_element",
+      "location": "golda_prison:prison",
+      "processors": "minecraft:empty",
+      "projection": "rigid"
+    }
+  }]
+}
