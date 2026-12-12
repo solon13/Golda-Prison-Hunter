@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.Map;
@@ -30,6 +31,37 @@ public final class GoldaMod implements ModInitializer {
     @Override
     public void onInitialize() {
         NpcBehavior.register();
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+            dispatcher.register(Commands.literal("golda_npcs").executes(context -> {
+                ServerPlayer player = context.getSource().getPlayerOrException();
+                ServerLevel level = (ServerLevel) player.level();
+                String[] names = {
+                    "Навальный",
+                    "Алексей Навальный (зелёнка)",
+                    "Старик-охранник 1",
+                    "Старик-охранник 2",
+                    "Старик-охранник 3",
+                    "Охранник на посту",
+                    "коч братан"
+                };
+                int spawned = 0;
+                for (int i = 0; i < names.length; i++) {
+                    var type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("minecraft:villager"));
+                    Villager npc = (Villager) type.create(level, EntitySpawnReason.COMMAND);
+                    if (npc == null) continue;
+                    double angle = (Math.PI * 2.0 * i) / names.length;
+                    npc.setPos(player.getX() + Math.cos(angle) * 3.0, player.getY(), player.getZ() + Math.sin(angle) * 3.0);
+                    npc.setCustomName(Component.literal(names[i]));
+                    npc.setCustomNameVisible(true);
+                    npc.setPersistenceRequired();
+                    if (level.addFreshEntity(npc)) spawned++;
+                }
+                context.getSource().sendSuccess(
+                    () -> Component.literal("Создано NPC: " + spawned + ". Поведение активировано."), false);
+                return spawned;
+            }))
+        );
+
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(Commands.literal("golda").executes(context -> {
                 ServerPlayer player = context.getSource().getPlayerOrException();
