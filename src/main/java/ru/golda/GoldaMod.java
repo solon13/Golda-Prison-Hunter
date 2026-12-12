@@ -27,9 +27,7 @@ public final class GoldaMod implements ModInitializer {
                 ServerPlayer player = context.getSource().getPlayerOrException();
                 ServerLevel level = (ServerLevel) player.level();
 
-                Zombie hunter = EntityType.byString("minecraft:zombie")
-                    .map(type -> (Zombie) type.create(level, EntitySpawnReason.COMMAND))
-                    .orElse(null);
+                Zombie hunter = EntityType.ZOMBIE.create(level, EntitySpawnReason.COMMAND);
                 if (hunter == null) {
                     context.getSource().sendFailure(Component.literal("Не удалось создать Тимофея."));
                     return 0;
@@ -42,8 +40,8 @@ public final class GoldaMod implements ModInitializer {
                     return 0;
                 }
 
-                hunter.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5,
-                    level.getRandom().nextFloat() * 360.0F, 0.0F);
+                hunter.setPos(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5);
+                hunter.setYRot(level.getRandom().nextFloat() * 360.0F);
                 hunter.setCustomName(Component.literal("Тимофей"));
                 hunter.setCustomNameVisible(true);
                 hunter.setPersistenceRequired();
@@ -85,7 +83,7 @@ public final class GoldaMod implements ModInitializer {
             if (!level.getBlockState(feet).getCollisionShape(level, feet).isEmpty()) continue;
             if (!level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty()) continue;
 
-            hunter.moveTo(x + 0.5, y, z + 0.5, 0.0F, 0.0F);
+            hunter.setPos(x + 0.5, y, z + 0.5);
             if (level.noCollision(hunter)) return feet;
         }
         return null;
