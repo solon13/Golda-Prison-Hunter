@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -96,7 +97,7 @@ public final class NpcBehavior {
         if ((NAVALNY.equals(name) && mob instanceof Villager)
                 || (GREEN_NAVALNY.equals(name) && mob instanceof ZombieVillager)) {
             mob.targetSelector.removeAllGoals(goal -> goal instanceof NearestAttackableTargetGoal<?>);
-            mob.goalSelector.addGoal(2, new MeleeAttackGoal(mob, 1.0D, true));
+            mob.goalSelector.addGoal(2, new MeleeAttackGoal((PathfinderMob) mob, 1.0D, true));
             mob.targetSelector.addGoal(1,
                 new NearestAttackableTargetGoal<>(mob, Villager.class, 10, true, false,
                     target -> target.getCustomName() == null));
