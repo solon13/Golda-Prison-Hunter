@@ -16,5 +16,8 @@
     "java": ">=25",
     "fabric-api": "*"
   },
-  "accessWidener": "golda_prison_hunter.accesswidener"
+  "accessWidener": "golda_prison_hunter.accesswidener",
+  "mixins": [
+    "golda_prison_hunter.mixins.json"
+  ]
 }
