@@ -5,6 +5,16 @@
   "name": "Golda: Prison & Hunter",
   "description": "Golda prison world generation and the /golda Timofey hunter encounter.",
   "environment": "*",
-  "entrypoints": {"main": ["ru.golda.GoldaMod"]},
-  "depends": {"fabricloader": ">=0.20.1", "minecraft": "26.4", "java": ">=25", "fabric-api": "*"}
+  "entrypoints": {
+    "main": [
+      "ru.golda.GoldaMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "accessWidener": "golda_prison_hunter.accesswidener"
 }
