@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -28,8 +29,8 @@ public final class NpcBehavior {
     private static final String NAVALNY = "Навальный";
     private static final String GREEN_NAVALNY = "Алексей Навальный (зелёнка)";
     private static final String KOCH = "коч братан";
-    private static final var SLIME_TYPE = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("minecraft:slime"));
-    private static final var MAGMA_CUBE_TYPE = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("minecraft:magma_cube"));
+    private static final EntityType<?> SLIME_TYPE = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("minecraft:slime"));
+    private static final EntityType<?> MAGMA_CUBE_TYPE = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("minecraft:magma_cube"));
     private static final Map<UUID, Integer> KOCH_CHAT_TICKS = new ConcurrentHashMap<>();
 
     private NpcBehavior() {}
