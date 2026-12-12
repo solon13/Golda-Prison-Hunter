@@ -16,7 +16,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 
@@ -97,8 +96,7 @@ public final class NpcBehavior {
             return;
         }
 
-        if ((NAVALNY.equals(name) && mob instanceof Villager)
-                || (GREEN_NAVALNY.equals(name) && mob instanceof ZombieVillager)) {
+        if ((NAVALNY.equals(name) || GREEN_NAVALNY.equals(name)) && mob instanceof Villager) {
             mob.targetSelector.removeAllGoals(goal -> goal instanceof NearestAttackableTargetGoal<?>);
             mob.goalSelector.addGoal(2, new MeleeAttackGoal((PathfinderMob) mob, 1.0D, true));
             mob.targetSelector.addGoal(1,
