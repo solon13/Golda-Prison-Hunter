@@ -9,6 +9,10 @@ base {
     archivesName = project.archives_base_name
 }
 
+configurations {
+    modImplementation
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
