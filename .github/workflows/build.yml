@@ -15,6 +15,13 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Show project layout
+        run: |
+          pwd
+          ls -la
+          test -f settings.gradle
+          test -f build.gradle
+
       - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
@@ -25,6 +32,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.8.0'
+
+      - name: Validate source resources
+        run: |
+          python3 -m json.tool src/main/resources/fabric.mod.json >/dev/null
+          python3 -m json.tool src/main/resources/data/golda_prison/worldgen/structure/prison.json >/dev/null
+          python3 -m json.tool src/main/resources/data/golda_prison/worldgen/structure_set/prison.json >/dev/null
 
       - name: Build mod
         run: gradle --no-daemon build
