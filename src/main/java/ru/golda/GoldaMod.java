@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -25,9 +25,11 @@ public final class GoldaMod implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(Commands.literal("golda").executes(context -> {
                 ServerPlayer player = context.getSource().getPlayerOrException();
-                ServerLevel level = player.serverLevel();
+                ServerLevel level = (ServerLevel) player.level();
 
-                Zombie hunter = EntityType.ZOMBIE.create(level, EntitySpawnReason.COMMAND);
+                Zombie hunter = EntityType.byString("minecraft:zombie")
+                    .map(type -> (Zombie) type.create(level, EntitySpawnReason.COMMAND))
+                    .orElse(null);
                 if (hunter == null) {
                     context.getSource().sendFailure(Component.literal("Не удалось создать Тимофея."));
                     return 0;
