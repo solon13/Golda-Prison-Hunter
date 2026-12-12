@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,7 +34,7 @@ public final class GoldaMod implements ModInitializer {
                 ServerPlayer player = context.getSource().getPlayerOrException();
                 ServerLevel level = (ServerLevel) player.level();
 
-                Zombie hunter = BuiltInRegistries.ENTITY_TYPE.getValue(ResourceLocation.parse("minecraft:zombie")).create(level, EntitySpawnReason.COMMAND);
+                Zombie hunter = (Zombie) BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("minecraft:zombie")).create(level, EntitySpawnReason.COMMAND);
                 if (hunter == null) {
                     context.getSource().sendFailure(Component.literal("Не удалось создать Тимофея."));
                     return 0;
