@@ -15,7 +15,8 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 
@@ -27,6 +28,8 @@ public final class NpcBehavior {
     private static final String NAVALNY = "Навальный";
     private static final String GREEN_NAVALNY = "Алексей Навальный (зелёнка)";
     private static final String KOCH = "коч братан";
+    private static final var SLIME_TYPE = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("minecraft:slime"));
+    private static final var MAGMA_CUBE_TYPE = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse("minecraft:magma_cube"));
     private static final Map<UUID, Integer> KOCH_CHAT_TICKS = new ConcurrentHashMap<>();
 
     private NpcBehavior() {}
@@ -92,7 +95,7 @@ public final class NpcBehavior {
             villager.goalSelector.addGoal(2, new MeleeAttackGoal(villager, 1.0D, true));
             villager.targetSelector.addGoal(1,
                 new NearestAttackableTargetGoal<>(villager, LivingEntity.class, 10, true, false,
-                    (target, level) -> (target instanceof Monster && !(target instanceof Creeper)) || target instanceof Slime));
+                    (target, level) -> (target instanceof Monster && !(target instanceof Creeper)) || target.getType() == SLIME_TYPE || target.getType() == MAGMA_CUBE_TYPE));
             return;
         }
 
