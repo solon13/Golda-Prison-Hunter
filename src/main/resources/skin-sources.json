@@ -1,0 +1,15 @@
+{
+  "navalny": {
+    "texture": "assets/golda_prison_hunter/textures/entity/navalny.png",
+    "source": "user-upload",
+    "format": "minecraft-player-skin",
+    "width": 64,
+    "height": 64,
+    "intended_for": ["Навальный", "Труп Навального"],
+    "renderer_integrated": false
+  },
+  "navalny_green": {
+    "source_page": "https://novask.in/uwb089y6zc",
+    "texture_integrated": false
+  }
+}
