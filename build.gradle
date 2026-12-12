@@ -28,3 +28,6 @@ java {
     }
     withSourcesJar()
 }
+loom {
+    accessWidenerPath = file("src/main/resources/golda_prison_hunter.accesswidener")
+}
